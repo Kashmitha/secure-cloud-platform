@@ -211,12 +211,12 @@ Use this compact format:
 **A:** Reachability alone does not establish a valid server identity. The TLS client must reject a certificate that fails validation rather than continue insecurely. Diagnose the reported reason and repair the server/trust configuration appropriately; do not add --insecure just to obtain a response.
 **Project example:** learner expired.badssl.com request failed with curl 60 and certificate has expired; earlier loopback connection failure returned 7 instead. This demonstrates the expiry case, not every possible TLS failure.
 
-## Phase 02.4 — Pre-commit developer checks (validated 2026-11-22; publication pending)
+## Phase 02.4 — Pre-commit developer checks (validated 2026-11-22; PR #17 merged; automatic hook invocation observed on later empty-index attempt)
 
 **Q1. Does committing .pre-commit-config.yaml install hooks for every clone?**
 
 **A:** No. The configuration is shared, but each clone must install the tool and run pre-commit install. The generated .git/hooks/pre-commit and ignored .venv are local. Later CI can apply the shared policy independently.
-**Project example:** version 4.7.0 and the generated hook were inspected; config uses six hooks from v6.0.0. Actual commit-time output remains pending.
+**Project example:** version 4.7.0 and the generated hook were inspected; config uses six hooks from v6.0.0. A later empty-index git commit automatically invoked the hook and skipped all checks; prior full-file manual runs validated their behavior. This does not prove original 33f99c4 hook execution.
 
 **Q2. Why did a hook return 1 after fixing the file?**
 
@@ -227,3 +227,20 @@ Use this compact format:
 
 **A:** No. Hooks run locally and can be bypassed or left uninstalled. CI supplies independent checks, while dedicated security scanners provide broader coverage. A passing private-key hook does not prove every kind of secret is absent.
 **Project example:** manual baseline and whitespace rejection were demonstrated; CI and exhaustive security-negative tests remain unimplemented.
+
+## Phase 03.1 — NestJS API starter validation (2026-12-02; Git checkpoint pending)
+
+**Q1. How does a request reach the NestJS service?**
+
+**A:** Bootstrap creates the application from AppModule; the module wires controllers and providers. The controller maps the route and delegates to an injected service.
+**Project example:** GET / reaches AppController.getHello(), then AppService.getHello(), returning Hello World!. The live compiled server returned HTTP 200 on loopback.
+
+**Q2. What does npm ci add beyond a successful npm install?**
+
+**A:** It reconstructs dependencies from the lockfile and rejects package/lock disagreement. A successful build and tests afterward provide evidence that the locked installation works in the verified environment.
+**Project example:** the lock SHA-256 stayed unchanged across npm ci; build, lint, unit/E2E and coverage passed afterward. This does not guarantee identical behavior on every OS.
+
+**Q3. Does a clean npm audit authorize dependency install scripts?**
+
+**A:** No. Advisory scanning and permission to execute lifecycle code are separate controls. Review the script and its necessity independently.
+**Project example:** full/runtime audits reported zero findings while the watcher source-build script was explicitly denied; the starter still built and tested successfully using installed platform packages. Watch mode remains untested.
