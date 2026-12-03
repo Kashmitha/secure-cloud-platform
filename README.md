@@ -2,7 +2,7 @@
 
 **Enterprise Secure Cloud-Native Platform — a hands-on DevSecOps and platform engineering portfolio project**
 
-> **Status:** Phase 00 workspace/documentation baseline complete; Phase 01 architecture/threat-model design complete through PR #13; Phase 02 developer foundations complete; Phase 03 NestJS starter dependencies installed; full/runtime dependency audits report zero known findings after scoped tooling overrides; build, lint, unit/E2E tests and coverage pass; compiled API loopback HTTP checks pass; clean lockfile reinstall and repeated checks pass; GitHub checkpoint pending. The components below describe the **planned target**, not features already deployed. Verified implementation evidence will be added as milestones are completed.
+> **Status:** Phase 00 workspace/documentation baseline complete; Phase 01 architecture/threat-model design complete through PR #13; Phase 02 developer foundations complete; Phase 03 NestJS starter dependencies installed; full/runtime dependency audits report zero known findings after scoped tooling overrides; build, lint, unit/E2E tests and coverage pass; compiled API loopback HTTP checks pass; clean lockfile reinstall and repeated checks pass; API baseline merged through PR #18 (9acc6f0); minimal liveness endpoint implemented and verified locally. The components below describe the **planned target** unless explicitly marked implemented. Verified evidence is recorded as milestones are completed.
 
 ## The challenge
 
@@ -63,7 +63,7 @@ See [`PROJECT_BLUEPRINT.md`](PROJECT_BLUEPRINT.md) for the canonical scope and a
 | Phase 00 workspace and documentation baseline | Complete; PRs #2/#3 merged; Linux Git and WSL editor verified; local main synchronized at 2cb63f9 |
 | Phase 01 business architecture | Complete: design approved 2026-11-12, published as f8e3f3c through PR #13, merge a3ad424 locally verified; no application implementation. |
 | Phase 02 developer foundations | Complete 2026-11-22: tooling, networking and local pre-commit baseline/defect tests verified; Git-triggered hook invocation observed with no staged files; PRs #14–#17 merged. Original 33f99c4 hook output unavailable; no claim it checked staged files. |
-| API and local containers | NestJS TypeScript starter exists in apps/api; dependencies installed and lockfile inspected; scoped dependency remediation produced clean full/runtime audit reports; build/lint/unit/E2E/coverage pass for the sample starter; live loopback HTTP checks pass; clean lockfile reinstall validated; GitHub checkpoint pending. No container implementation. |
+| API and local containers | NestJS TypeScript starter exists in apps/api; dependencies installed and lockfile inspected; scoped dependency remediation produced clean full/runtime audit reports; build/lint/unit/E2E/coverage pass for the sample starter; live loopback HTTP checks pass; clean lockfile reinstall validated; API baseline merged through PR #18 (9acc6f0). No container implementation. |
 | AWS and Terraform | Not verified |
 | Kubernetes, Helm and GitOps | Not verified |
 | Identity, secrets and policy | Not verified |

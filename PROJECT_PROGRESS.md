@@ -2,7 +2,7 @@
 
 > **This is the live, authoritative execution record.** Update after every meaningful task, at every section/phase checkpoint and before ending a session. Never claim completion without evidence.
 >
-> **Initialized:** 2026-10-25 · **Last verified update:** 2026-12-02 · **Current status:** PHASE 03.1 STARTER VALIDATED; GIT CHECKPOINT PENDING · **Current phase:** 03
+> **Initialized:** 2026-10-25 · **Last verified update:** 2026-12-02 · **Current status:** PHASE 03.2 MINIMAL LIVENESS VERIFIED; CHECKPOINT PENDING · **Current phase:** 03
 
 ## 1. Quick resume card (read this first)
 
@@ -11,13 +11,13 @@
 | Project | SecureCloud Enterprise — Enterprise Secure Cloud-Native Platform |
 | Canonical scope | `PROJECT_BLUEPRINT.md` v1.1.0 |
 | Current phase | **03 — Application and data baseline** |
-| Current section | **03.1 API baseline — technical validation passed; publication pending**. Clean npm ci, unchanged lock hash, build/lint/unit/e2e/coverage, full/runtime audits and prior loopback HTTP checks verified. |
-| Last completed task | 2026-12-02: compiled API started on 127.0.0.1:3000, GET / returned 200/Hello World!, unknown route returned 404; both curl exits 0. Ctrl+C stopped the server and listener disappeared. Watcher deny policy saved. |
-| Next exact action | Learner reviews and stages the explicit baseline paths, runs staged pre-commit/whitespace/diff review, commits and pushes feature/p03-api-baseline, creates/reviews/merges PR and synchronizes main. Share SHA, PR URL and final Git state. Stop on any failing check or unexpected diff. |
+| Current section | **03.2 Minimal liveness implemented and locally verified; GitHub checkpoint pending.** `GET /health/live` returns only `{"status":"ok"}`; readiness is separate and not implemented. |
+| Last completed task | Learner added the liveness route and E2E test. Build/lint passed; E2E 2/2; live loopback request returned HTTP 200 JSON and exit 0; learner confirmed shutdown. `git diff --check` passes. |
+| Next exact action | Review/stage expected paths, run staged pre-commit and diff checks, commit/push feature/p03-api-liveness, open/review/merge PR, synchronize main; then design readiness. |
 | Environment | Verified WSL path: /home/devops_kashmitha/devsecops-mastery/01-secure-cloud-platform; Linux Git 2.53.0 |
-| Git branch / remote / HEAD | feature/p03-api-baseline at cf37e50; five tracked files modified (.gitignore and four root docs), untracked .nvmrc/apps; staging empty. origin is the dedicated Project 1 repository. |
+| Git branch / remote / HEAD | feature/p03-api-liveness based on 9acc6f0; modified root docs and apps/api README/controller/E2E spec. Latest status has no untracked files. Commit/PR pending. |
 | AWS resources | **Unknown — inspect and ask before changes** |
-| Current blocker | No technical validation failure. Final staged hook/review and GitHub checkpoint remain pending; no API commit/PR yet. Phase 03 overall remains in progress. |
+| Current blocker | No functional blocker reported. Checkpoint publication remains pending. |
 | Session owner | Any authorized AI or human engineer reading the repository |
 
 ## 2. Phase tracker
@@ -29,7 +29,7 @@
 | 00 | Baseline, WSL, Git, documentation | **COMPLETE — 2026-10-26** | WSL/Linux Git verified; VS Code WSL confirmed by learner; PRs #2/#3 merged; main synchronized at 2cb63f9; review/validation evidence recorded |
 | 01 | Business architecture and threat model | **COMPLETE — 2026-11-12** | Approved blueprint v1.1.0, guide ADRs/diagrams/OPEN risk register; f8e3f3c, PR #13 merge a3ad424 and clean main locally verified |
 | 02 | Linux, networking, Git and pre-commit | **COMPLETE — 2026-11-22** | Tooling/networking/manual hook baseline and defect tests verified; automatic hook invocation observed (all skipped on empty index); PR #17 merge cf37e50 synchronized. Original 33f99c4 hook execution unknown |
-| 03 | NestJS/Spring Boot, PostgreSQL, Redis | **IN PROGRESS — starter validation** | Toolchain/dependencies inspected; full/runtime audits clean; build/lint/unit/e2e/coverage pass. Live HTTP and clean lockfile reinstall verified; baseline Git checkpoint pending. Financial features/database/cache unimplemented |
+| 03 | NestJS/Spring Boot, PostgreSQL, Redis | **IN PROGRESS — starter validation** | Toolchain/dependencies inspected; full/runtime audits clean; build/lint/unit/e2e/coverage pass. Live HTTP and clean lockfile reinstall verified; baseline merged through PR #18 at 9acc6f0. Financial features/database/cache unimplemented |
 | 04 | Docker and BuildKit | NOT VERIFIED | — |
 | 05 | Terraform, Ansible, AWS foundations | NOT VERIFIED | — |
 | 06 | Kubernetes local operations | NOT VERIFIED | — |
@@ -792,3 +792,22 @@
 - Technical starter criteria are satisfied using this clean-install evidence plus prior live HTTP/shutdown verification. Staged pre-commit and final staged review still required by learner. No assistant commit/push/PR/merge performed. Branch feature/p03-api-baseline remains at cf37e50; checkpoint SHA/PR do not exist yet.
 - Five-document checkpoint review: progress records results/publication gate; guide records verified clean-install procedure; README reflects reproducible starter validation; interview adds three learned Q&As. Blueprint v1.1.0 unchanged because approved architecture/stack did not change. API README also updated; AGENTS files unchanged. Phase 03 is not complete: accounts, PostgreSQL, Redis, financial behavior and identity remain unimplemented.
 - After verified publication: begin one small application increment for minimal liveness, distinguishing process responsiveness from future dependency readiness; review current official NestJS APIs before implementation. Do not start that increment before this Git checkpoint is verified.
+
+### 2026-12-02 — PR #18 merge verified locally; next lesson prepared
+
+- Learner supplied successful main fast-forward and clean status. Independent read-only Git inspection confirms main/origin/main at merge 9acc6f0, parent feature commit c172033, dedicated origin and no working changes before this record. PR URL: https://github.com/Kashmitha/secure-cloud-platform/pull/18 . No formal approval or CI/hook execution result inferred from a merge; original staged-hook output not supplied.
+- Phase 03.1 starter milestone complete using prior clean-install, build/lint/tests/coverage/audit and loopback runtime evidence plus published merge. Phase 03 overall remains incomplete. Historical validation logs retained.
+- Next coherent milestone: minimal GET /health/live returning only status ok, with behavior-focused unit/E2E checks, live HTTP/unknown-route verification and no customer/configuration details. It signals API responsiveness; database readiness will be separate when dependencies exist. Do not make database/Redis calls part of this minimal liveness response.
+- Learner first creates feature/p03-api-liveness from verified main, carrying this progress update. Branch creation is proposed, NOT executed by assistant. Implementation follows branch confirmation; no source/package/infrastructure edits now.
+- Plan completion criteria: minimal route returns HTTP 200 JSON with only status ok; existing / behavior preserved; unit/E2E and build/lint pass; listener remains loopback and unknown route remains 404. Troubleshooting drill checks an incorrect path without exposing sensitive details. Publish one reviewed feature checkpoint after validation, not one per teaching step.
+- Five-document review: PROJECT_PROGRESS.md updated for actual merge and next lesson. PROJECT_BLUEPRINT.md unchanged (existing liveness/readiness architecture applies). README.md, ENGINEERING_GUIDE.md and INTERVIEW_PREPARATION.md remove pending-publication wording; no new unlearned interview answers. API README also reflects the merge. Root/API AGENTS unchanged.
+- Current official reference review: NestJS controllers https://docs.nestjs.com/controllers (routing and object-to-JSON responses); Kubernetes probe semantics https://kubernetes.io/docs/concepts/workloads/pods/probes/ . No Kubernetes deployment or new health dependency required for this minimal increment; richer dependency health checks may be evaluated later.
+
+### 2026-12-03 — Minimal liveness endpoint verified
+
+- Learner added `GET /health/live` returning `{ status: 'ok' }`; existing root route remains. E2E test asserts HTTP 200 and exact JSON.
+- Learner build and lint passed (0 warnings/errors); unit 1/1 passed; E2E 2/2 passed including liveness.
+- Live loopback curl returned HTTP 200, JSON `{"status":"ok"}`, exit 0. Learner confirmed shutdown after Ctrl+C; an earlier socket check still showed a listener, so final shutdown is user-confirmed.
+- `git diff --check` initially caught trailing whitespace; learner corrected it and subsequent check passed. Accidental root package manifests were removed at user's explicit request. Vim swap file is absent. Latest Git status lists expected modified docs/controller/E2E file only.
+- Five-document review: progress, guide, interview Q&A, root README and API README updated for the verified liveness behavior. Blueprint unchanged because its existing health/readiness design already covers this. AGENTS files unchanged. No package/infrastructure changes.
+- Local milestone complete; PR checkpoint pending. Phase 03 overall remains in progress. No database readiness, customer data, authentication or financial behavior is claimed.
