@@ -844,3 +844,15 @@ A new empty-index git commit attempt on main invoked the installed hook automati
 - After reinstall, build/lint/unit/E2E/coverage commands documented above passed again. Lint 0 warnings/errors; each test run 1 suite/1 test; coverage unchanged. Full npm audit and npm audit --omit=dev each report zero findings. Existing scoped overrides remain temporary, with removal condition recorded above. These results validate this starter, not future application behavior or complete security.
 - Final learner checkpoint must review explicit staged paths and run existing pre-commit checks including private-key detection, then whitespace/diff review, conventional commit, push and reviewed PR to main. If hooks fix files, review and restage those corrections before retrying; never bypass the hook. No generated outputs/dependencies or secrets may be staged. Record actual commit/PR only after they exist.
 - Starter technical work is validated; publication pending. Next application task after merge verification is minimal liveness, without falsely claiming database readiness or financial/auth features.
+
+### API baseline publication confirmed — 2026-12-02
+
+Learner merged PR #18 (feature commit c172033; merge 9acc6f0) and synchronized main. Independent local Git inspection confirmed clean main/origin/main at 9acc6f0 before these documentation updates. The baseline milestone is complete; Phase 03 overall remains in progress. Earlier pending-publication statements above are historical and superseded by this entry. No staged-hook or formal review result was supplied, so none is inferred. Next lesson is minimal liveness, with dependency readiness kept separate per blueprint; source edits and tests remain unstarted.
+
+### Phase 03.2 — Minimal liveness — 2026-12-03
+
+- `@Get('health/live')` maps GET to a controller method; returning `{ status: 'ok' }` becomes minimal JSON. Liveness answers whether the process responds. It does not query PostgreSQL/Redis or reveal customer/configuration data. Future dependency readiness remains separate.
+- Learner verified build, lint (0 warnings/errors), unit (1/1), E2E (2/2 including liveness), and live loopback curl (HTTP 200 JSON, exit 0). Learner confirmed Ctrl+C shutdown; an earlier socket check still showed LISTEN, so final shutdown was user-confirmed.
+- `git diff --check` caught trailing whitespace in the new E2E test; learner fixed it and reran successfully. Accidental root package files were removed at user request; latest status shows no untracked files.
+- References: https://docs.nestjs.com/controllers ; https://kubernetes.io/docs/concepts/workloads/pods/probes/ . Kubernetes probe wiring comes later.
+- Checkpoint pending: stage docs plus `apps/api/src/app.controller.ts` and `apps/api/test/app.e2e-spec.ts`; inspect staged diff, run pre-commit and whitespace checks, then commit/push/PR. No publication claimed.

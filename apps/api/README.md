@@ -4,7 +4,7 @@ NestJS application starter for the fictional financial-services platform. The re
 
 ## Current verified state
 
-The TypeScript/CommonJS starter and Jest test files are present. Application dependencies are installed and the npm dependency tree/lockfile have been inspected. The initial audit reported 18 moderate findings; reviewed parent-scoped overrides now produce zero known findings in full and runtime-only audits (exit 0). Build and lint pass; unit, end-to-end and coverage runs each pass one suite/one test. Overall statement coverage is 54.16%. Compiled server behavior is verified: loopback GET / returns 200/Hello World!, an unknown route returns 404, and shutdown releases the listener. A clean npm ci installation preserved the lockfile hash; build/lint/unit/E2E/coverage and both audits passed afterward. GitHub checkpoint pending. No customer accounts, transfers, database, Redis, identity integration or deployment is implemented.
+The TypeScript/CommonJS starter and Jest test files are present. Application dependencies are installed and the npm dependency tree/lockfile have been inspected. The initial audit reported 18 moderate findings; reviewed parent-scoped overrides now produce zero known findings in full and runtime-only audits (exit 0). Build and lint pass; unit, end-to-end and coverage runs each pass one suite/one test. Overall statement coverage is 54.16%. Compiled server behavior is verified: loopback GET / returns 200/Hello World!, an unknown route returns 404, and shutdown releases the listener. A clean npm ci installation preserved the lockfile hash; build/lint/unit/E2E/coverage and both audits passed afterward. API baseline merged through PR #18 (9acc6f0). No customer accounts, transfers, database, Redis, identity integration or deployment is implemented.
 
 ## Source map
 
@@ -24,3 +24,7 @@ Verified from this directory: npm run build, npm run lint, npm test -- --runInBa
 ## Reinstall validation
 
 From apps/api, npm ci reconstructs dependencies from package-lock.json. On 2026-12-02 the lock SHA-256 stayed unchanged and the documented build/test/audit checks passed afterward. The saved watcher deny policy remained active. Use the root project guide for checkpoint review and current limitations.
+
+## Liveness
+
+`GET /health/live` returns HTTP 200 with `{"status":"ok"}` and checks only that the API responds. It does not query PostgreSQL or Redis; dependency readiness is a later task. Build, lint, unit/E2E tests and a loopback HTTP request passed on 2026-12-03. The learner confirmed the server was stopped after the check.

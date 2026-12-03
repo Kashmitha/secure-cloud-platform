@@ -228,7 +228,7 @@ Use this compact format:
 **A:** No. Hooks run locally and can be bypassed or left uninstalled. CI supplies independent checks, while dedicated security scanners provide broader coverage. A passing private-key hook does not prove every kind of secret is absent.
 **Project example:** manual baseline and whitespace rejection were demonstrated; CI and exhaustive security-negative tests remain unimplemented.
 
-## Phase 03.1 — NestJS API starter validation (2026-12-02; Git checkpoint pending)
+## Phase 03.1 — NestJS API starter validation (2026-12-02; PR #18 merged at 9acc6f0)
 
 **Q1. How does a request reach the NestJS service?**
 
@@ -244,3 +244,10 @@ Use this compact format:
 
 **A:** No. Advisory scanning and permission to execute lifecycle code are separate controls. Review the script and its necessity independently.
 **Project example:** full/runtime audits reported zero findings while the watcher source-build script was explicitly denied; the starter still built and tested successfully using installed platform packages. Watch mode remains untested.
+
+## Phase 03.2 — Minimal API liveness (2026-12-03; checkpoint pending)
+
+**Q1. What does liveness tell an orchestrator?**
+
+**A:** It reports whether the application process can respond. Keep downstream checks in readiness so a database outage does not cause unnecessary process restarts.
+**Project example:** `GET /health/live` returns only `{"status":"ok"}` with HTTP 200; PostgreSQL/Redis readiness is not implemented yet.
